@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o weak-go-app .
 #   • No USER directive        → process runs as root (CWE-250)
 #   • Credentials in ENV       → visible via `docker inspect` (CWE-312 / CWE-798)
 #   • Private key copied in    → baked into every registry layer (CWE-312)
-FROM debian:stretch
+FROM debian:13.4
 
 # CWE-312 / CWE-798: Hardcoded credentials baked into the image as environment
 # variables. They are readable via `docker inspect`, written into the image
